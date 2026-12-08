@@ -1,6 +1,9 @@
 v1.9 (XXXX-XX-XX)
 ==================
 
+- Marshall06: fall back on a copy of the data attached to mwdust's v1.8
+  GitHub release when the CDS archive cannot be reached.
+
 
 v1.8 (2026-03-18)
 ==================
