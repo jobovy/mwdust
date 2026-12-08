@@ -7,7 +7,7 @@
 PyMODINIT_FUNC PyInit_sfd_c(void);
 #endif
 
-typedef void (*tqdm_callback_type)();
+typedef void (*tqdm_callback_type)(void);
 
 // msvc unhappy about this section
 #ifndef _WIN32
