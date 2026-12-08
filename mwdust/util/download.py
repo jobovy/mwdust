@@ -38,3 +38,21 @@ def downloader(url, fullfilename, name, test=False):
         ) as r_raw:
             with path.open("wb") as f:
                 shutil.copyfileobj(r_raw, f)
+
+
+def downloader_with_fallback(urls, fullfilename, name, test=False):
+    """
+    Like downloader, but tries each URL in urls in turn until one works
+
+    urls: URLs of (copies of) the data file, in order of preference
+    fullfilename: full local path
+    name: name of the task
+    """
+    for ii, url in enumerate(urls):
+        try:
+            return downloader(url, fullfilename, name, test=test)
+        except (ConnectionError, requests.RequestException):
+            # Builtin ConnectionError: 404 in downloader; RequestException:
+            # server cannot be reached or returns another HTTP error
+            if ii == len(urls) - 1:
+                raise
