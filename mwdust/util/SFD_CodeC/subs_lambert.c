@@ -199,7 +199,7 @@ EXPORT float * lambert_getval
                break;
             }
             if (pNS[iGal] == iloop) {
-               if ( cb ) cb(1);  // tqdm update for 1 star
+               if ( cb ) cb();  // tqdm update for 1 star
                /* Read FITS header for this projection if not yet read */
                if (qRead == 0) {
                   if (iloop == 0) pFileIn = pFileN; else pFileIn = pFileS;
